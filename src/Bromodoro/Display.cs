@@ -13,14 +13,16 @@ public static class Display
 
     public static string Name(Phase phase) => phase switch
     {
-        Phase.Focus => "Focus",
-        Phase.ShortBreak => "Short break",
-        _ => "Long break",
+        Phase.Focus => Strings.Current.Focus,
+        Phase.ShortBreak => Strings.Current.ShortBreak,
+        _ => Strings.Current.LongBreak,
     };
 
     public static string Minutes(double minutes)
     {
         int total = (int)Math.Round(minutes);
-        return total < 60 ? $"{total} min" : total % 60 == 0 ? $"{total / 60} h" : $"{total / 60} h {total % 60} min";
+        return total < 60 ? string.Format(Strings.Current.Minutes, total)
+            : total % 60 == 0 ? string.Format(Strings.Current.Hours, total / 60)
+            : string.Format(Strings.Current.HoursMinutes, total / 60, total % 60);
     }
 }

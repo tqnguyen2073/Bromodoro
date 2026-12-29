@@ -4,7 +4,7 @@
         xmlns:local="clr-namespace:Bromodoro"
         Title="Bromodoro" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
         ShowInTaskbar="False" ShowActivated="False" Topmost="True" SizeToContent="Width" Height="48" Left="-10000" Top="-10000"
-        FontFamily="Segoe UI Variable Text, Segoe UI" UseLayoutRounding="True"
+        FontFamily="{DynamicResource UiFont}" UseLayoutRounding="True"
         MouseRightButtonUp="OnRightClick">
     <!-- Almost transparent rather than transparent: fully clear pixels let clicks through to the taskbar. -->
     <Border x:Name="Plate" Margin="0,4" CornerRadius="4">
@@ -45,7 +45,7 @@
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Grid>
             </Button>
-            <Button x:Name="PanelButton" Focusable="False" Click="OnPanelClick" AutomationProperties.Name="Open Bromodoro panel"
+            <Button x:Name="PanelButton" Focusable="False" Click="OnPanelClick"
                     PreviewMouseLeftButtonDown="OnDragStart" PreviewMouseMove="OnDragMove" PreviewMouseLeftButtonUp="OnDragEnd">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">

@@ -71,9 +71,9 @@
                                         RenderTransform="{TemplateBinding Offset}" TextBlock.TextAlignment="Center">
                                 <TextBlock x:Name="GlyphText" Text="{TemplateBinding Glyph}" FontFamily="{StaticResource Icons}" FontSize="17"/>
                                 <TextBlock x:Name="NumberText" Text="{TemplateBinding Number}" FontSize="24" FontWeight="SemiBold" Margin="0,-4,0,-1"
-                                           FontFamily="Segoe UI Variable Display, Segoe UI"/>
+                                           FontFamily="{DynamicResource DisplayFont}"/>
                                 <TextBlock Text="{TemplateBinding Caption}" FontSize="11.5"/>
-                                <TextBlock x:Name="StateText" Text="{TemplateBinding State}" FontSize="11" Foreground="{DynamicResource PlateMuted}"/>
+                                <TextBlock x:Name="StateText" Text="{TemplateBinding State}" FontSize="11" MaxWidth="74" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource PlateMuted}"/>
                             </StackPanel>
                         </Grid>
                         <ControlTemplate.Triggers>

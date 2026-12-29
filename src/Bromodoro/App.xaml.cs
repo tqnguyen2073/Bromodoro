@@ -1,5 +1,4 @@
 using System.IO;
-using System.Media;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows;
@@ -18,6 +17,7 @@ public partial class App : Application
 
     private readonly Store _store = new(Store.DefaultFolder);
     private EventWaitHandle? _openPanel;
+    private Alarm _alarm = null!;
     private AppData _data = null!;
     private PomodoroTimer _timer = null!;
     private TaskbarWidget _widget = null!;
@@ -45,20 +45,21 @@ public partial class App : Application
         _timer = new PomodoroTimer(_data, TimeProvider.System);
         if (WindowsSettings.StartsWithWindows) WindowsSettings.StartsWithWindows = true; // the exe may have moved
 
+        Strings.Use(_data.Settings.Language);
+        Theme.ApplyFont(Strings.Current.Font);
         Theme.Apply(_timer.Phase);
-        _widget = new TaskbarWidget(_data.Settings, _timer);
+        _alarm = new Alarm(_data.Settings);
+        _widget = new TaskbarWidget(_data.Settings, _timer, _alarm);
         _widget.SettingsChanged += Save;
         _widget.Show();
 
         _timer.Changed += () =>
         {
+            _alarm.Stop(); // any button press means it was heard
             Theme.Apply(_timer.Phase);
             Save();
         };
-        _timer.PhaseEnded += _ =>
-        {
-            if (_data.Settings.PlaySound) PlayChime();
-        };
+        _timer.PhaseEnded += _ => _alarm.Play();
 
         SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
         SessionEnding += (_, _) => Save();
@@ -94,11 +95,4 @@ public partial class App : Application
 
     private void OnPreferenceChanged(object sender, UserPreferenceChangedEventArgs e) =>
         Dispatcher.BeginInvoke(() => Theme.Apply(_timer.Phase));
-
-    private static void PlayChime()
-    {
-        string chime = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Media", "Windows Notify Calendar.wav");
-        if (File.Exists(chime)) new SoundPlayer(chime).Play();
-        else SystemSounds.Asterisk.Play();
-    }
 }

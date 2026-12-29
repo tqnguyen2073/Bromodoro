@@ -20,7 +20,7 @@ public sealed class AppData
 
 public sealed class Settings
 {
-    public const int MaxFocusMinutes = 180, MaxBreakMinutes = 60, MaxSessions = 12;
+    public const int MaxFocusMinutes = 180, MaxBreakMinutes = 60, MaxSessions = 12, MaxVolume = 100;
 
     public int FocusMinutes { get; set; } = 25;
     public int ShortBreakMinutes { get; set; } = 5;
@@ -28,7 +28,16 @@ public sealed class Settings
     public int SessionsPerLongBreak { get; set; } = 4;
     public bool AutoStartBreaks { get; set; }
     public bool AutoStartFocus { get; set; }
-    public bool PlaySound { get; set; } = true;
+    public AlarmSound Alarm { get; set; }
+
+    /// <summary>The user's own sound file, played when Alarm is Own.</summary>
+    public string? OwnSound { get; set; }
+
+    /// <summary>0 turns the alarm off.</summary>
+    public int Volume { get; set; } = 80;
+
+    /// <summary>One of the codes in <see cref="Strings"/>, or null to follow Windows.</summary>
+    public string? Language { get; set; }
 
     /// <summary>Null until the user picks a spot, which works like Left.</summary>
     public WidgetAnchor? Anchor { get; set; }
@@ -50,6 +59,7 @@ public sealed class Settings
         ShortBreakMinutes = Math.Clamp(ShortBreakMinutes, 1, MaxBreakMinutes);
         LongBreakMinutes = Math.Clamp(LongBreakMinutes, 1, MaxBreakMinutes);
         SessionsPerLongBreak = Math.Clamp(SessionsPerLongBreak, 1, MaxSessions);
+        Volume = Math.Clamp(Volume, 0, MaxVolume);
     }
 }
 

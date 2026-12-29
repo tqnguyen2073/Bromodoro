@@ -4,7 +4,7 @@
         xmlns:local="clr-namespace:Bromodoro"
         Title="Bromodoro" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
         ShowInTaskbar="False" Topmost="True" SizeToContent="WidthAndHeight" Left="-10000" Top="-10000"
-        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" Foreground="{DynamicResource PlateText}"
+        FontFamily="{DynamicResource UiFont}" FontSize="13" Foreground="{DynamicResource PlateText}"
         Deactivated="OnDeactivated" PreviewKeyDown="OnKeyDown" PreviewTextInput="OnTextInput" MouseWheel="OnWheel">
     <!-- Everything is centered on the same point; radii are in Flyout.xaml.cs. -->
     <Grid x:Name="Plate" RenderTransformOrigin="0.5,0.5">
@@ -24,12 +24,12 @@
 
         <StackPanel x:Name="TimerCore" Width="190" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,14,0,0">
             <TextBlock x:Name="Heading" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource Light}"/>
-            <TextBlock x:Name="TimeText" HorizontalAlignment="Center" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="50" FontWeight="SemiBold"
+            <TextBlock x:Name="TimeText" HorizontalAlignment="Center" FontFamily="{DynamicResource DisplayFont}" FontSize="50" FontWeight="SemiBold"
                        Margin="0,-7,0,-3" Typography.NumeralAlignment="Tabular"/>
             <TextBlock x:Name="InfoText" HorizontalAlignment="Center" TextAlignment="Center" FontSize="12" Foreground="{DynamicResource PlateMuted}"
                        Height="17" TextTrimming="CharacterEllipsis"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-                <Button x:Name="ResetButton" Style="{StaticResource RoundButton}" Content="&#xE72C;" ToolTip="Reset this timer" AutomationProperties.Name="Reset" Click="OnReset"/>
+                <Button x:Name="ResetButton" Style="{StaticResource RoundButton}" Content="&#xE72C;" Click="OnReset"/>
                 <Button x:Name="PlayButton" Style="{StaticResource MainRoundButton}" Margin="10,0" Click="OnPlay"/>
                 <Button x:Name="SkipButton" Style="{StaticResource RoundButton}" Content="&#xE893;" Click="OnSkip"/>
             </StackPanel>
@@ -37,13 +37,26 @@
 
         <StackPanel x:Name="DialCore" Width="190" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,14,0,0" Visibility="Collapsed">
             <TextBlock x:Name="DialName" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource Jelly}"/>
-            <TextBlock x:Name="DialValue" HorizontalAlignment="Center" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="50" FontWeight="SemiBold"
+            <TextBlock x:Name="DialValue" HorizontalAlignment="Center" FontFamily="{DynamicResource DisplayFont}" FontSize="50" FontWeight="SemiBold"
                        Margin="0,-7,0,-3" Typography.NumeralAlignment="Tabular"/>
-            <TextBlock x:Name="DialHint" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource PlateMuted}" Height="17"/>
+            <Grid Height="17">
+                <TextBlock x:Name="DialHint" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource PlateMuted}"/>
+                <Button x:Name="FileButton" HorizontalAlignment="Center" MaxWidth="170" Cursor="Hand" FocusVisualStyle="{x:Null}" Click="OnChooseFile">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <TextBlock x:Name="Link" Text="{TemplateBinding Content}" FontSize="12" Foreground="{DynamicResource Jelly}" TextTrimming="CharacterEllipsis"/>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Link" Property="TextDecorations" Value="Underline"/></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Link" Property="TextDecorations" Value="Underline"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
                 <RepeatButton x:Name="LessButton" Style="{StaticResource RoundButton}" Content="&#xE738;" Click="OnLess"/>
                 <Button x:Name="DoneButton" Style="{StaticResource MainRoundButton}" Margin="10,0" Background="{DynamicResource Jelly}" Foreground="{DynamicResource OnJelly}"
-                        Content="&#xE73E;" ToolTip="Done" AutomationProperties.Name="Done" Click="OnDone"/>
+                        Content="&#xE73E;" Click="OnDone"/>
                 <RepeatButton x:Name="MoreButton" Style="{StaticResource RoundButton}" Content="&#xE710;" Click="OnMore"/>
             </StackPanel>
         </StackPanel>

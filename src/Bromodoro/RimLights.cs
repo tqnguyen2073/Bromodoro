@@ -30,7 +30,7 @@ public sealed class RimLights : FrameworkElement
     protected override void OnRender(DrawingContext dc)
     {
         Point c = new(ActualWidth / 2, ActualHeight / 2);
-        int fullTurns = Dialing ? (int)Math.Floor(Value - 0.0001) : 0;
+        int fullTurns = Dialing ? Math.Max(0, (int)Math.Floor(Value - 0.0001)) : 0;
         int lit = (int)Math.Round((Value - fullTurns) * Lights);
 
         StreamGeometry on = new(), off = new();

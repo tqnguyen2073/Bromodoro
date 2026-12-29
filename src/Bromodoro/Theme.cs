@@ -43,6 +43,13 @@ public static class Theme
         Set("Jelly", "#FFBE4D");
     }
 
+    /// <summary>Latin text stays in the Windows 11 font; the language's own font fills in the rest.</summary>
+    public static void ApplyFont(string languageFont)
+    {
+        Application.Current.Resources["UiFont"] = new FontFamily($"Segoe UI Variable Text, Segoe UI, {languageFont}");
+        Application.Current.Resources["DisplayFont"] = new FontFamily($"Segoe UI Variable Display, Segoe UI, {languageFont}");
+    }
+
     private static void Set(string key, string color) => Add(key, new SolidColorBrush(Parse(color)));
 
     private static void SetRadial(string key, string center, string edge, double solidUntil) =>

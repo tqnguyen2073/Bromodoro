@@ -21,6 +21,7 @@ public partial class TaskbarWidget : Window
 
     private readonly Settings _settings;
     private readonly PomodoroTimer _timer;
+    private readonly Alarm _alarm;
     private readonly Flyout _panel;
     private readonly Taskbar.WinEventProc _onForeground; // a field, so it is not collected while hooked
     private nint _handle, _hook;
@@ -40,14 +41,15 @@ public partial class TaskbarWidget : Window
 
     public event Action? SettingsChanged;
 
-    public TaskbarWidget(Settings settings, PomodoroTimer timer)
+    public TaskbarWidget(Settings settings, PomodoroTimer timer, Alarm alarm)
     {
         InitializeComponent();
         _settings = settings;
         _timer = timer;
+        _alarm = alarm;
         _onForeground = (_, _, _, _, _, _, _) => FollowTaskbar();
 
-        _panel = new Flyout(settings, timer);
+        _panel = new Flyout(settings, timer, alarm);
         _panel.SettingsChanged += () =>
         {
             FollowTaskbar();
@@ -92,6 +94,7 @@ public partial class TaskbarWidget : Window
         FollowTaskbar();
         if (_bar is null) return;
         _attention = false;
+        _alarm.Stop();
         Refresh();
         _panel.ShowFull(Taskbar.BoundsOf(_handle), _bar);
     }
@@ -101,18 +104,19 @@ public partial class TaskbarWidget : Window
     {
         TimeText.Text = Display.Time(_timer.Remaining);
         LabelText.Text = _timer.Phase == Phase.Focus
-            ? $"Focus {_timer.FocusDone % _settings.SessionsPerLongBreak + 1} of {_settings.SessionsPerLongBreak}"
+            ? string.Format(Strings.Current.FocusCount, _timer.FocusDone % _settings.SessionsPerLongBreak + 1, _settings.SessionsPerLongBreak)
             : Display.Name(_timer.Phase);
         // Whole seconds, so the ring redraws once a second like the text.
         Ring.Value = Math.Ceiling(_timer.Remaining.TotalSeconds) / _timer.Total.TotalSeconds;
         Glyph.Text = _timer.IsRunning ? Display.PauseGlyph : Display.PlayGlyph;
 
-        string action = _timer.IsRunning ? "Pause" : "Start";
+        string action = _timer.IsRunning ? Strings.Current.Pause : Strings.Current.Start;
         if (!Equals(PlayButton.ToolTip, action))
         {
             PlayButton.ToolTip = action;
             AutomationProperties.SetName(PlayButton, action);
         }
+        AutomationProperties.SetName(PanelButton, Strings.Current.OpenPanel);
 
         ShowAttention();
         _panel.Refresh();
