@@ -3,6 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tqnguyen2073/Bromodoro/releases/latest/download/BromodoroSetup.exe"><b>⬇&nbsp; Download for Windows</b></a>
+  <br>
+  <sub>Free &nbsp;·&nbsp; 55 MB &nbsp;·&nbsp; English, 日本語, 한국어, 简体中文</sub>
+</p>
+
+<p align="center">
   <a href="#will-it-run-on-my-computer">Will it run?</a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#use-it">Use it</a> &nbsp;·&nbsp;
@@ -19,7 +25,9 @@ Work for 25 minutes. Rest for 5. After four rounds, take a longer break. That is
 - **Always in sight.** The time left sits on the taskbar, and your app icons move over to make room for it.
 - **Turn it like a kitchen timer.** Pick a length and turn the glowing rim.
 - **Red to work, green to rest.** You can tell which one it is at a glance.
-- **Light.** The app is about 0.3 MB and uses around 50 MB of memory.
+- **An alarm you will hear.** Pick one of five sounds, or use your own file, and set how loud it is.
+- **Four languages.** English, Japanese, Korean and Simplified Chinese.
+- **Light.** It barely touches the processor.
 - **Private.** No account and no internet connection. Everything stays on your computer.
 
 ## Will it run on my computer?
@@ -28,8 +36,8 @@ Bromodoro is made for the **Windows 11 taskbar**. What counts is your version of
 
 | Your computer | Works? | What to do |
 |---|---|---|
-| **Windows 11**, Intel or AMD<br>most laptops, desktops, mini PCs and all-in-ones | **Yes** | Follow [Install](#install) with `win-x64` |
-| **Windows 11 on ARM**<br>Snapdragon laptops, some Surface models | **Should work.** It builds, but has not been tried on a real one | Follow [Install](#install) with `win-arm64` |
+| **Windows 11**, Intel or AMD<br>most laptops, desktops, mini PCs and all-in-ones | **Yes** | [Install](#install) it |
+| **Windows 11 on ARM**<br>Snapdragon laptops, some Surface models | **Should work,** but has not been tried on a real one | [Install](#install) it |
 | **Windows 10** | **Not tested.** It may start, but the taskbar will not make room for it | Windows 11 is recommended |
 | **Mac** | **No** | Only inside a Windows 11 virtual machine (not tested) |
 | **Linux** or **Chromebook** | **No** | Only inside a Windows 11 virtual machine (not tested) |
@@ -39,40 +47,13 @@ Bromodoro is made for the **Windows 11 taskbar**. What counts is your version of
 
 ## Install
 
-There is no ready-made download yet, so you build the app once. It takes four steps and no programming.
+1. **[Download BromodoroSetup.exe](https://github.com/tqnguyen2073/Bromodoro/releases/latest/download/BromodoroSetup.exe)** and open it.
+2. If Windows says it protected your PC, click **More info**, then **Run anyway**. It says this about new apps that are not signed by a registered publisher.
+3. Choose whether you want a **desktop shortcut** and whether Bromodoro should **start with Windows**, then click **Install**.
 
-**1. Open a terminal.** Right-click the Start button and choose **Terminal**.
+That is all. It needs no administrator password and nothing else installed. To open it later, use the desktop shortcut or search for **Bromodoro** in the Start menu.
 
-**2. Install the free .NET 10 SDK.** Paste this and press Enter, then close the terminal when it finishes:
-
-```powershell
-winget install Microsoft.DotNet.SDK.10
-```
-
-**3. Get Bromodoro.** At the top of this page, click **Code > Download ZIP**. Right-click the downloaded file, choose **Extract All**, and open the extracted folder until you see this README. Right-click an empty spot there and choose **Open in Terminal**.
-
-**4. Build it.** Paste the line for your computer:
-
-| Your computer | Command |
-|---|---|
-| Intel or AMD | `dotnet publish src/Bromodoro -c Release -r win-x64 -o dist` |
-| ARM | `dotnet publish src/Bromodoro -c Release -r win-arm64 -o dist` |
-
-Now open the new `dist` folder and double-click **Bromodoro.exe**. Keep that file somewhere permanent, because the app runs from there.
-
-<details>
-<summary><b>Put it on another PC without installing anything there</b></summary>
-<br>
-
-Add `-p:SelfContained=true` to pack .NET inside the app. The file grows to about 60 MB and runs on its own:
-
-```powershell
-dotnet publish src/Bromodoro -c Release -r win-x64 -p:SelfContained=true -o dist-standalone
-```
-
-Copy `Bromodoro.exe` from `dist-standalone` to the other PC. Use `win-arm64` if that PC is ARM. Windows may warn about an unknown publisher, because the app is not signed: choose **More info > Run anyway** if you built the file yourself.
-
-</details>
+To **update**, download and open the newest setup file. Your settings stay.
 
 ## Use it
 
@@ -85,7 +66,7 @@ No window opens when you start Bromodoro. Look at your **taskbar**: a small toma
 | Move the timer | Drag the time |
 | Close the big tomato | Click anywhere else, or press <kbd>Esc</kbd> |
 
-When time is up, a small tomato pops up above the taskbar and a sound plays. Press play to start your break. The pop-up never takes over your typing, and it stays hidden during full-screen videos, games and presentations.
+When time is up, a small tomato pops up above the taskbar and the alarm plays. Press play to start your break. The pop-up never takes over your typing, and it stays hidden during full-screen videos, games and presentations.
 
 ## The tomato dial
 
@@ -110,14 +91,18 @@ The middle holds the timer, with **reset**, **play** and **skip**. The seeds abo
 | **Short break** | Length of a short break, 1 to 60 minutes | 5 |
 | **Long break** | Length of the long break, 1 to 60 minutes | 15 |
 | **Sessions** | Focus sessions before the long break, 1 to 12 | 4 |
+| **Volume** | How loud the alarm is. 0 turns it off | 80 |
+| **Alarm** | Kitchen timer, Bell, Chime, Digital, Marimba, or your own sound file | Kitchen timer |
+| **Language** | English, 日本語, 한국어 or 简体中文 | Same as Windows |
 | **Auto focus** | Starts the next focus session by itself | Off |
 | **Auto break** | Starts the next break by itself | Off |
-| **Sound** | Plays a sound when time is up | On |
 | **At sign-in** | Opens Bromodoro when you sign in to Windows | Off |
 | **Place** | Puts the timer on the left or right of the taskbar | Left |
 | **Quit** | Closes Bromodoro | |
 
 **Four ways to change a number.** Click its chamber, then turn the rim, scroll the mouse wheel, press the arrow keys, or type the number. One full turn is 60 minutes; keep turning for more.
+
+**Use your own alarm.** Click **Alarm**, press the arrow until you see **My sound**, then click **Choose a file** and pick an MP3 or WAV. It plays for up to 30 seconds, and stops as soon as you press a button.
 
 ## Good to know
 
@@ -132,7 +117,7 @@ The middle holds the timer, with **reset**, **play** and **skip**. The seeds abo
 <summary><b>I opened it and nothing happened</b></summary>
 <br>
 
-Look at the far left of the taskbar on your main screen. If you still cannot see it, double-click `Bromodoro.exe` again: that opens the big tomato of the copy already running. The timer also hides while an app is full screen.
+Look at the far left of the taskbar on your main screen. If you still cannot see it, open Bromodoro again: that opens the big tomato of the copy already running. The timer also hides while an app is full screen.
 
 </details>
 
@@ -145,10 +130,10 @@ Windows 11 only makes room on the taskbar for tray icons, so Bromodoro adds four
 </details>
 
 <details>
-<summary><b>It stopped opening when I sign in</b></summary>
+<summary><b>I cannot hear the alarm</b></summary>
 <br>
 
-The file was probably moved. Open `Bromodoro.exe` once from its new place and it will remember.
+Click the time, then **Volume**, and turn it up: you hear the alarm each time you change it. If it is still silent, right-click the speaker on the taskbar, open **Volume mixer**, and check that Bromodoro is not muted and that the right speakers or headphones are chosen.
 
 </details>
 
@@ -156,7 +141,7 @@ The file was probably moved. Open `Bromodoro.exe` once from its new place and it
 <summary><b>I want to remove it</b></summary>
 <br>
 
-Turn off **At sign-in**, press **Quit**, and delete the folder with `Bromodoro.exe`. To erase your settings and history too, delete `%LOCALAPPDATA%\Bromodoro`.
+Open **Settings > Apps > Installed apps**, find **Bromodoro**, and choose **Uninstall**. To erase your settings and history too, delete `%LOCALAPPDATA%\Bromodoro`.
 
 </details>
 
@@ -168,9 +153,17 @@ Settings, the current session and your daily totals are saved in one readable fi
 
 Written in C# with WPF on .NET 10, with no other libraries in the app.
 
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
 ```powershell
-dotnet test
+dotnet test                                                       # run the tests
+dotnet publish src/Bromodoro -c Release -r win-x64 -o dist        # a small exe that uses your .NET
+powershell -ExecutionPolicy Bypass -File build-installer.ps1      # dist-installer\BromodoroSetup.exe
 ```
+
+**To release a version:** raise `Version` in `src/Bromodoro/Bromodoro.csproj`, build the installer, and attach `BromodoroSetup.exe` to a new GitHub release. The download link above always points to the latest one.
+
+**To add a language:** add a block to `Strings.cs`. The build fails until every text is translated.
 
 Set the `BROMODORO_DATA` environment variable to an empty folder to run a second copy without touching your real data.
 
@@ -180,4 +173,6 @@ Set the `BROMODORO_DATA` environment variable to an empty folder to run a second
 | `TaskbarWidget.xaml` | The small timer on the taskbar |
 | `TraySlot.cs` | Makes the taskbar leave room for it |
 | `Flyout.xaml` | The tomato dial |
+| `AlarmSounds.cs` | Makes the built-in alarms |
+| `Strings.cs` | Every text, in every language |
 | `Store.cs` | Loads and saves `data.json` |
