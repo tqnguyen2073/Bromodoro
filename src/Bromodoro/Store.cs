@@ -15,11 +15,13 @@ public sealed class Store(string folder)
 
     private readonly string _file = Path.Combine(folder, "data.json");
 
-    /// <summary>%LOCALAPPDATA%\Bromodoro, unless BROMODORO_DATA points elsewhere (used for testing).</summary>
+    private static readonly string? TestFolder = Environment.GetEnvironmentVariable("BROMODORO_DATA") is { Length: > 0 } f ? f : null;
+
+    /// <summary>BROMODORO_DATA is set, so this copy keeps its data away from the real one.</summary>
+    public static bool IsTestCopy => TestFolder is not null;
+
     public static string DefaultFolder =>
-        Environment.GetEnvironmentVariable("BROMODORO_DATA") is { Length: > 0 } custom
-            ? custom
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bromodoro");
+        TestFolder ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bromodoro");
 
     public AppData Load()
     {

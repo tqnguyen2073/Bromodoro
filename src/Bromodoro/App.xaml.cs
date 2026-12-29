@@ -43,7 +43,8 @@ public partial class App : Application
 
         _data = _store.Load();
         _timer = new PomodoroTimer(_data, TimeProvider.System);
-        if (WindowsSettings.StartsWithWindows) WindowsSettings.StartsWithWindows = true; // the exe may have moved
+        // The exe may have moved. A test copy must not take over the real one's place, though.
+        if (!Store.IsTestCopy && WindowsSettings.StartsWithWindows) WindowsSettings.StartsWithWindows = true;
 
         Strings.Use(_data.Settings.Language);
         Theme.ApplyFont(Strings.Current.Font);
