@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Bromodoro/Bromodoro.csproj" />
+  <Project Path="tests/Bromodoro.Tests/Bromodoro.Tests.csproj" />
+</Solution>
