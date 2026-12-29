@@ -16,7 +16,7 @@ public partial class App : Application
         "Bromodoro." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(Store.DefaultFolder).ToUpperInvariant())));
 
     private readonly Store _store = new(Store.DefaultFolder);
-    private EventWaitHandle? _openPanel;
+    private EventWaitHandle? _openPanel, _quit;
     private Alarm _alarm = null!;
     private AppData _data = null!;
     private PomodoroTimer _timer = null!;
@@ -26,6 +26,13 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        if (e.Args is ["--quit"])
+        {
+            QuitRunningCopy();
+            Shutdown();
+            return;
+        }
 
         // Launching a second copy just opens the panel of the one already running.
         _openPanel = new EventWaitHandle(false, EventResetMode.AutoReset, InstanceName, out bool first);
@@ -37,6 +44,9 @@ public partial class App : Application
         }
         ThreadPool.RegisterWaitForSingleObject(_openPanel,
             (_, _) => Dispatcher.BeginInvoke(() => _widget.OpenPanel()), null, Timeout.Infinite, executeOnlyOnce: false);
+        _quit = new EventWaitHandle(false, EventResetMode.AutoReset, InstanceName + ".Quit");
+        ThreadPool.RegisterWaitForSingleObject(_quit,
+            (_, _) => Dispatcher.BeginInvoke(() => Shutdown()), null, Timeout.Infinite, executeOnlyOnce: true);
 
         // These windows are tiny; drawing them without the GPU halves memory use at no CPU cost.
         RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
@@ -96,4 +106,17 @@ public partial class App : Application
 
     private void OnPreferenceChanged(object sender, UserPreferenceChangedEventArgs e) =>
         Dispatcher.BeginInvoke(() => Theme.Apply(_timer.Phase));
+
+    /// <summary>
+    /// What the installer runs before replacing or removing the app: asks the running copy to
+    /// save and close, and waits until it has.
+    /// </summary>
+    private static void QuitRunningCopy()
+    {
+        for (int i = 0; i < 50 && EventWaitHandle.TryOpenExisting(InstanceName + ".Quit", out EventWaitHandle? quit); i++)
+        {
+            using (quit) quit.Set();
+            Thread.Sleep(100);
+        }
+    }
 }
