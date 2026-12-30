@@ -1,0 +1,72 @@
+BROMODORO LICENSE
+
+Copyright (c) 2026 Victor Nguyen. All rights reserved.
+
+This license covers the Bromodoro app, its installer, source code, pictures
+and sounds ("Bromodoro"). By installing or using Bromodoro, you agree to it.
+
+1. WHAT YOU MAY DO
+
+You may install and use the app for free, on any number of computers, at home
+or at work. You may share a link to the official download page.
+
+2. WHAT YOU MAY NOT DO
+
+Without written permission from the copyright holder, you may not:
+
+- change Bromodoro or make other works based on it;
+- copy its source code, pictures or sounds into another project;
+- share, upload, sell or rent copies of it, changed or unchanged;
+- reverse engineer, decompile or disassemble it;
+- remove or change its copyright notices, or present it as your own work.
+
+These limits do not apply where the law gives you a right that a license
+cannot take away. If the source code is published on GitHub, they also do not
+limit what GitHub's Terms of Service let its users do there, such as viewing it.
+
+3. OWNERSHIP
+
+Bromodoro is licensed to you, not sold. The copyright holder keeps every right
+that this license does not give you. If you break its terms, your right to use
+Bromodoro ends and you must delete your copies.
+
+4. NO WARRANTY
+
+Bromodoro is provided "as is", without warranty of any kind. As far as the law
+allows, the copyright holder is not liable for any damage or loss that comes
+from using it or from not being able to use it.
+
+5. PARTS MADE BY OTHERS
+
+This license does not cover parts made by others. They keep their own licenses:
+
+- Microsoft .NET, which is included in the app. Some of its Windows files are
+  under the Microsoft .NET Library License, and you agree to those terms for
+  them: https://dotnet.microsoft.com/dotnet_library_license.htm
+  The rest is under the MIT License below.
+- Inno Setup, which the installer is made with, and its translations:
+  https://jrsoftware.org/files/is/license.txt
+
+The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

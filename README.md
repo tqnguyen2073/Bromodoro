@@ -49,7 +49,7 @@ Bromodoro is made for the **Windows 11 taskbar**. What counts is your version of
 
 1. **[Download BromodoroSetup.exe](https://github.com/tqnguyen2073/Bromodoro/releases/latest/download/BromodoroSetup.exe)** and open it.
 2. If Windows says it protected your PC, click **More info**, then **Run anyway**. It says this about new apps that are not signed by a registered publisher.
-3. Choose whether you want a **desktop shortcut** and whether Bromodoro should **start with Windows**, then click **Install**.
+3. Accept the license, choose whether you want a **desktop shortcut** and whether Bromodoro should **start with Windows**, then click **Install**.
 
 That is all. It needs no administrator password and nothing else installed. To open it later, use the desktop shortcut or search for **Bromodoro** in the Start menu.
 
@@ -178,3 +178,9 @@ Set the `BROMODORO_DATA` environment variable to an empty folder to run a second
 | `AlarmSounds.cs` | Makes the built-in alarms |
 | `Strings.cs` | Every text, in every language |
 | `Store.cs` | Loads and saves `data.json` |
+
+## License
+
+Copyright © 2026 Victor Nguyen. All rights reserved.
+
+Bromodoro is free to install and use, at home or at work. You may not change it, copy its code into another project, or share your own copies of it without permission. Please share the download link instead. The full terms are in [LICENSE](LICENSE).

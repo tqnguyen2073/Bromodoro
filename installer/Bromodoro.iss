@@ -9,6 +9,8 @@ AppName=Bromodoro
 AppVersion={#Version}
 AppVerName=Bromodoro {#Version}
 VersionInfoVersion={#Version}
+AppCopyright=Copyright (c) 2026 Victor Nguyen
+LicenseFile=..\LICENSE
 ; Only for the current user, so Windows never asks for an administrator.
 PrivilegesRequired=lowest
 DefaultDirName={autopf}\Bromodoro
@@ -38,6 +40,7 @@ Name: "startup"; Description: "{cm:AutoStartProgram,Bromodoro}"
 
 [Files]
 Source: "{#Source}\Bromodoro.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\Bromodoro"; Filename: "{app}\Bromodoro.exe"
