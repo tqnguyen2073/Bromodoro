@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Bromodoro.ico</ApplicationIcon>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <Copyright>Copyright (c) 2026 Victor Nguyen</Copyright>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- One small exe that uses the .NET runtime installed on the computer. -->
