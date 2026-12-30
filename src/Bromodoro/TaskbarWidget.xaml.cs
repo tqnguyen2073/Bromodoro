@@ -23,8 +23,8 @@ public partial class TaskbarWidget : Window
     private readonly PomodoroTimer _timer;
     private readonly Alarm _alarm;
     private readonly Flyout _panel;
-    private readonly Taskbar.WinEventProc _onForeground; // a field, so it is not collected while hooked
-    private nint _handle, _hook;
+    private readonly Taskbar.WinEventProc _onForeground, _onReorder; // fields, so they are not collected while hooked
+    private nint _handle, _foregroundHook, _reorderHook;
     private TaskbarState? _bar;
     private TraySlot? _slot;
 
@@ -48,6 +48,12 @@ public partial class TaskbarWidget : Window
         _timer = timer;
         _alarm = alarm;
         _onForeground = (_, _, _, _, _, _, _) => FollowTaskbar();
+        // A click on the taskbar raises it over the widget, just after it comes to the foreground.
+        // Undo that at once, or the widget flashes.
+        _onReorder = (_, _, window, _, _, _, _) =>
+        {
+            if (IsVisible && window == Taskbar.Desktop) Taskbar.KeepAbove(_handle);
+        };
 
         _panel = new Flyout(settings, timer, alarm);
         _panel.SettingsChanged += () =>
@@ -77,14 +83,16 @@ public partial class TaskbarWidget : Window
         _handle = new WindowInteropHelper(this).Handle;
         Taskbar.MakeUnobtrusive(_handle);
         _slot = new TraySlot(_handle);
-        _hook = Taskbar.WatchForeground(_onForeground);
+        _foregroundHook = Taskbar.WatchForeground(_onForeground);
+        _reorderHook = Taskbar.WatchReorder(_onReorder);
         SizeChanged += (_, _) => FollowTaskbar();
         Refresh();
     }
 
     protected override void OnClosed(EventArgs e)
     {
-        Taskbar.StopWatching(_hook);
+        Taskbar.StopWatching(_foregroundHook);
+        Taskbar.StopWatching(_reorderHook);
         _slot?.Dispose();
         base.OnClosed(e);
     }
@@ -164,7 +172,7 @@ public partial class TaskbarWidget : Window
         }
 
         if (!IsVisible) Show();
-        if (bar.AboveWidget) Taskbar.BringToTop(_handle);
+        Taskbar.KeepAbove(_handle);
     }
 
     private int? RestingX(TaskbarState bar, double scale)
