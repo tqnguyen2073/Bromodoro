@@ -134,6 +134,103 @@ public class PomodoroTimerTests
         Assert.Equal(Phase.Focus, _timer.Phase);
     }
 
+    private void AssertFreshDay(PomodoroTimer timer)
+    {
+        Assert.Equal(Phase.Focus, timer.Phase);
+        Assert.False(timer.IsRunning);
+        Assert.False(timer.IsStarted);
+        Assert.False(timer.AwaitingStart);
+        Assert.Equal(0, timer.FocusDone);
+        Assert.Equal(0, timer.Today.Sessions);
+        Assert.Equal(1, _data.Days["2026-01-05"].Sessions);
+    }
+
+    [Fact]
+    public void NewDayStartsOverWhileTheAppStaysOpen()
+    {
+        Finish();
+        int changes = 0;
+        _timer.Changed += () => changes++;
+        _clock.Advance(TimeSpan.FromDays(1));
+        _timer.Tick();
+        _timer.Tick();
+        AssertFreshDay(_timer);
+        Assert.Equal(1, changes);
+    }
+
+    [Fact]
+    public void NewDayStartsOverWhenTheAppIsReopened()
+    {
+        Finish();
+        _timer.Start();
+        Run(2);
+        _timer.Pause();
+        _clock.Advance(TimeSpan.FromDays(1));
+        AssertFreshDay(new PomodoroTimer(_data, _clock));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SleepingIntoANewDayStartsOver(bool duringBreak)
+    {
+        _data.Settings.AutoStartFocus = true;
+        Finish();
+        _timer.Start();
+        if (!duringBreak) _timer.Skip();
+        Assert.Equal(duringBreak ? Phase.ShortBreak : Phase.Focus, _timer.Phase);
+        Run(1);
+        _clock.Advance(TimeSpan.FromDays(1));
+        _timer.Tick();
+        AssertFreshDay(_timer);
+    }
+
+    [Fact]
+    public void ReopeningOnTheSameDayKeepsTheSession()
+    {
+        Finish();
+        _clock.Advance(TimeSpan.FromHours(3));
+        PomodoroTimer reopened = new(_data, _clock);
+        Assert.Equal(Phase.ShortBreak, reopened.Phase);
+        Assert.Equal(1, reopened.FocusDone);
+    }
+
+    [Fact]
+    public void WorkingPastMidnightIsNotInterrupted()
+    {
+        Finish();
+        _timer.Skip();
+        _timer.Pause();
+        _clock.Advance(new TimeSpan(14, 25, 0)); // 23:50
+        _timer.Start();
+        Run(25);
+        Assert.Equal(2, _timer.FocusDone);
+        Assert.Equal(Phase.ShortBreak, _timer.Phase);
+        Run(1);
+        Assert.True(_timer.AwaitingStart);
+        Assert.Equal(1, _timer.Today.Sessions);
+    }
+
+    [Fact]
+    public void StartingOverClearsTheCountButNotTheDay()
+    {
+        Assert.False(_timer.CanStartOver); // already at the first session
+        Finish();
+        _timer.Start();
+        Run(1);
+        Assert.False(_timer.CanStartOver);
+        _timer.Reset();
+        Assert.True(_timer.CanStartOver);
+        Assert.Equal(1, _timer.FocusDone);
+
+        _timer.StartOver();
+        Assert.Equal(Phase.Focus, _timer.Phase);
+        Assert.False(_timer.IsRunning);
+        Assert.Equal(0, _timer.FocusDone);
+        Assert.False(_timer.CanStartOver);
+        Assert.Equal(1, _timer.Today.Sessions);
+    }
+
     [Fact]
     public void LengthChangeAppliesToUnstartedPhaseOnly()
     {

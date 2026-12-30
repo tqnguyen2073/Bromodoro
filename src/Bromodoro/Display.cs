@@ -3,7 +3,7 @@ namespace Bromodoro;
 /// <summary>Wording shared by the widget and the panel.</summary>
 public static class Display
 {
-    public const string PlayGlyph = "\uF5B0", PauseGlyph = "\uF8AE";
+    public const string PlayGlyph = "\uF5B0", PauseGlyph = "\uF8AE", ResetGlyph = "\uE72C", StartOverGlyph = "\uE892";
 
     public static string Time(TimeSpan t)
     {

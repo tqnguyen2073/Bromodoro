@@ -73,6 +73,9 @@ public sealed class Session
 
     /// <summary>Focus sessions finished since the last long break.</summary>
     public int FocusDone { get; set; }
+
+    /// <summary>The local day this belongs to, as yyyy-MM-dd. A new day starts over.</summary>
+    public string? Day { get; set; }
 }
 
 public sealed class DayTotal

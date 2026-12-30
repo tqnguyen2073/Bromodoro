@@ -29,7 +29,7 @@
             <TextBlock x:Name="InfoText" HorizontalAlignment="Center" TextAlignment="Center" FontSize="12" Foreground="{DynamicResource PlateMuted}"
                        Height="17" TextTrimming="CharacterEllipsis"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
-                <Button x:Name="ResetButton" Style="{StaticResource RoundButton}" Content="&#xE72C;" Click="OnReset"/>
+                <Button x:Name="ResetButton" Style="{StaticResource RoundButton}" Click="OnReset" PreviewMouseDoubleClick="OnResetTwice"/>
                 <Button x:Name="PlayButton" Style="{StaticResource MainRoundButton}" Margin="10,0" Click="OnPlay"/>
                 <Button x:Name="SkipButton" Style="{StaticResource RoundButton}" Content="&#xE893;" Click="OnSkip"/>
             </StackPanel>

@@ -64,6 +64,7 @@ No window opens when you start Bromodoro. Look at your **taskbar**: a small toma
 | Start or pause | Click the small tomato |
 | Open the big tomato | Click the time |
 | Move the timer | Drag the time |
+| Restart the session count | In the big tomato, click **reset**, then click it again once its icon changes |
 | Close the big tomato | Click anywhere else, or press <kbd>Esc</kbd> |
 
 When time is up, a small tomato pops up above the taskbar and the alarm plays. Press play to start your break. The pop-up never takes over your typing, and it stays hidden during full-screen videos, games and presentations.
@@ -110,6 +111,7 @@ The middle holds the timer, with **reset**, **play** and **skip**. The seeds abo
 - **Small screens:** the big tomato shrinks to fit.
 - **Two or more screens:** the timer appears on the main one only.
 - **Quit or restart in the middle of a session:** it comes back paused where you left off.
+- **Every new day starts fresh:** the seeds and any unfinished session go back to the start at midnight. If the timer is running at midnight, it carries on.
 
 ## Fix a problem
 

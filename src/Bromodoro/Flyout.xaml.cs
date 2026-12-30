@@ -209,7 +209,12 @@ public partial class Flyout : Window
         PlayButton.Content = _timer.IsRunning ? Display.PauseGlyph : Display.PlayGlyph;
         Describe(PlayButton, _timer.IsRunning ? Strings.Current.Pause : _timer.IsStarted ? Strings.Current.Resume : focus ? Strings.Current.StartFocus : Strings.Current.StartBreak);
         Describe(SkipButton, focus ? Strings.Current.SkipFocus : Strings.Current.SkipBreak);
-        ResetButton.IsEnabled = _timer.IsStarted;
+        // Once the timer is back to full, the same button clears the seeds. Not on a notice, where
+        // a stray click would lose the count.
+        bool startOver = _timer.CanStartOver && !IsNotice;
+        ResetButton.IsEnabled = _timer.IsStarted || startOver;
+        ResetButton.Content = startOver ? Display.StartOverGlyph : Display.ResetGlyph;
+        Describe(ResetButton, startOver ? Strings.Current.StartOver : Strings.Current.Reset);
 
         Seeds.Count = _settings.SessionsPerLongBreak;
         Seeds.Done = _timer.FocusDone;
@@ -331,7 +336,6 @@ public partial class Flyout : Window
         Language = XmlLanguage.GetLanguage(Strings.Current.Code); // picks the right shapes for shared characters
         foreach (Action label in _labels) label();
         ShowPlace();
-        Describe(ResetButton, Strings.Current.Reset);
         Describe(DoneButton, Strings.Current.Done);
         Describe(LessButton, Strings.Current.Less);
         Describe(MoreButton, Strings.Current.More);
@@ -499,9 +503,13 @@ public partial class Flyout : Window
 
     private void OnReset(object sender, RoutedEventArgs e)
     {
-        _timer.Reset();
+        if (_timer.CanStartOver) _timer.StartOver();
+        else _timer.Reset();
         HideNotice();
     }
+
+    /// <summary>A double-click resets the timer only; clearing the seeds takes a separate click.</summary>
+    private void OnResetTwice(object sender, MouseButtonEventArgs e) => e.Handled = true;
 
     // Keyboard: arrows or digits set what is being dialed, Esc steps back out
 

@@ -37,6 +37,7 @@ public sealed record Strings
     public required string SkipFocus { get; init; }
     public required string SkipBreak { get; init; }
     public required string Reset { get; init; }
+    public required string StartOver { get; init; }
     public required string OpenPanel { get; init; }
     public required string Done { get; init; }
     public required string Less { get; init; }
@@ -100,7 +101,7 @@ public sealed record Strings
             NoneToday = "None done today", DoneToday = "{0} done today, {1}",
             Minutes = "{0} min", Hours = "{0} h", HoursMinutes = "{0} h {1} min",
             Start = "Start", Pause = "Pause", Resume = "Resume", StartFocus = "Start focus", StartBreak = "Start break",
-            SkipFocus = "Skip to the break", SkipBreak = "Skip the break", Reset = "Reset this timer", OpenPanel = "Open Bromodoro",
+            SkipFocus = "Skip to the break", SkipBreak = "Skip the break", Reset = "Reset this timer", StartOver = "Restart the session count", OpenPanel = "Open Bromodoro",
             Done = "Done", Less = "Less", More = "More",
             Sessions = "Sessions", Volume = "Volume", Alarm = "Alarm", Language = "Language",
             Quit = "Quit", QuitLong = "Quit Bromodoro",
@@ -121,7 +122,7 @@ public sealed record Strings
             NoneToday = "今日はまだありません", DoneToday = "今日 {0} 回、{1}",
             Minutes = "{0}分", Hours = "{0}時間", HoursMinutes = "{0}時間{1}分",
             Start = "開始", Pause = "一時停止", Resume = "再開", StartFocus = "集中を開始", StartBreak = "休憩を開始",
-            SkipFocus = "休憩へスキップ", SkipBreak = "休憩をスキップ", Reset = "タイマーをリセット", OpenPanel = "Bromodoro を開く",
+            SkipFocus = "休憩へスキップ", SkipBreak = "休憩をスキップ", Reset = "タイマーをリセット", StartOver = "回数を最初から数え直す", OpenPanel = "Bromodoro を開く",
             Done = "完了", Less = "減らす", More = "増やす",
             Sessions = "回数", Volume = "音量", Alarm = "アラーム", Language = "言語",
             Quit = "終了", QuitLong = "Bromodoro を終了",
@@ -142,7 +143,7 @@ public sealed record Strings
             NoneToday = "오늘은 아직 없어요", DoneToday = "오늘 {0}회, {1}",
             Minutes = "{0}분", Hours = "{0}시간", HoursMinutes = "{0}시간 {1}분",
             Start = "시작", Pause = "일시정지", Resume = "계속", StartFocus = "집중 시작", StartBreak = "휴식 시작",
-            SkipFocus = "휴식으로 건너뛰기", SkipBreak = "휴식 건너뛰기", Reset = "타이머 초기화", OpenPanel = "Bromodoro 열기",
+            SkipFocus = "휴식으로 건너뛰기", SkipBreak = "휴식 건너뛰기", Reset = "타이머 초기화", StartOver = "횟수를 처음부터 다시 세기", OpenPanel = "Bromodoro 열기",
             Done = "완료", Less = "줄이기", More = "늘리기",
             Sessions = "횟수", Volume = "음량", Alarm = "알람", Language = "언어",
             Quit = "종료", QuitLong = "Bromodoro 종료",
@@ -163,7 +164,7 @@ public sealed record Strings
             NoneToday = "今天还没有完成", DoneToday = "今天 {0} 次,{1}",
             Minutes = "{0} 分钟", Hours = "{0} 小时", HoursMinutes = "{0} 小时 {1} 分钟",
             Start = "开始", Pause = "暂停", Resume = "继续", StartFocus = "开始专注", StartBreak = "开始休息",
-            SkipFocus = "跳到休息", SkipBreak = "跳过休息", Reset = "重置计时器", OpenPanel = "打开 Bromodoro",
+            SkipFocus = "跳到休息", SkipBreak = "跳过休息", Reset = "重置计时器", StartOver = "重新计算次数", OpenPanel = "打开 Bromodoro",
             Done = "完成", Less = "减少", More = "增加",
             Sessions = "次数", Volume = "音量", Alarm = "铃声", Language = "语言",
             Quit = "退出", QuitLong = "退出 Bromodoro",

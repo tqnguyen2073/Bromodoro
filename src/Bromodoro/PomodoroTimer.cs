@@ -3,13 +3,23 @@ namespace Bromodoro;
 /// <summary>
 /// The Pomodoro cycle, with no UI. The owner calls <see cref="Tick"/> several times a second.
 /// </summary>
-public sealed class PomodoroTimer(AppData data, TimeProvider clock)
+public sealed class PomodoroTimer
 {
     /// <summary>Ticks this far apart mean the computer was asleep.</summary>
     private static readonly TimeSpan SleepGap = TimeSpan.FromMinutes(1);
 
-    private readonly Session _session = data.Session;
+    private readonly AppData _data;
+    private readonly TimeProvider _clock;
+    private readonly Session _session;
     private long _lastTick;
+
+    public PomodoroTimer(AppData data, TimeProvider clock)
+    {
+        _data = data;
+        _clock = clock;
+        _session = data.Session;
+        if (_session.Day != TodayKey) StartOver();
+    }
 
     /// <summary>Started, paused, skipped, reset or moved to another phase.</summary>
     public event Action? Changed;
@@ -29,15 +39,15 @@ public sealed class PomodoroTimer(AppData data, TimeProvider clock)
     // An unstarted phase follows the settings live; a started one keeps the length it began with.
     public TimeSpan Total => IsStarted
         ? TimeSpan.FromSeconds(_session.TotalSeconds)
-        : TimeSpan.FromMinutes(data.Settings.MinutesFor(Phase));
+        : TimeSpan.FromMinutes(_data.Settings.MinutesFor(Phase));
 
     public TimeSpan Remaining => IsStarted
         ? TimeSpan.FromSeconds(Math.Max(0, _session.RemainingSeconds))
         : Total;
 
-    public DayTotal Today => data.Days.GetValueOrDefault(TodayKey) ?? new DayTotal();
+    public DayTotal Today => _data.Days.GetValueOrDefault(TodayKey) ?? new DayTotal();
 
-    private string TodayKey => clock.GetLocalNow().ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    private string TodayKey => _clock.GetLocalNow().ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 
     public void Start()
     {
@@ -69,6 +79,18 @@ public sealed class PomodoroTimer(AppData data, TimeProvider clock)
         Changed?.Invoke();
     }
 
+    /// <summary>The current phase is at its full length, but it is not the first focus session.</summary>
+    public bool CanStartOver => !IsStarted && (FocusDone > 0 || Phase != Phase.Focus);
+
+    /// <summary>Back to the first focus session, stopped. The day totals and settings stay.</summary>
+    public void StartOver()
+    {
+        MoveTo(Phase.Focus);
+        _session.FocusDone = 0;
+        _session.Day = TodayKey;
+        Changed?.Invoke();
+    }
+
     /// <summary>
     /// Moves on without counting the current phase. The next one starts right away if the timer
     /// was running or was waiting on the user, since skipping then means "get on with it".
@@ -83,11 +105,20 @@ public sealed class PomodoroTimer(AppData data, TimeProvider clock)
 
     public void Tick()
     {
-        if (!IsRunning) return;
-
-        long now = clock.GetTimestamp();
-        TimeSpan elapsed = clock.GetElapsedTime(_lastTick, now);
+        long now = _clock.GetTimestamp();
+        TimeSpan elapsed = _clock.GetElapsedTime(_lastTick, now);
         _lastTick = now;
+
+        // Working past midnight carries on; coming back to a stopped or sleeping timer starts over.
+        string today = TodayKey;
+        if (_session.Day != today && (!IsRunning || elapsed > SleepGap))
+        {
+            StartOver();
+            return;
+        }
+
+        if (!IsRunning) return;
+        _session.Day = today;
 
         // Time asleep is not focus time, but it is a perfectly good break.
         if (Phase == Phase.Focus && elapsed > SleepGap)
@@ -110,7 +141,7 @@ public sealed class PomodoroTimer(AppData data, TimeProvider clock)
         }
         AwaitingStart = false;
         IsRunning = true;
-        _lastTick = clock.GetTimestamp();
+        _lastTick = _clock.GetTimestamp();
     }
 
     private void Complete()
@@ -118,20 +149,20 @@ public sealed class PomodoroTimer(AppData data, TimeProvider clock)
         Phase finished = Phase;
         if (finished == Phase.Focus)
         {
-            if (!data.Days.TryGetValue(TodayKey, out DayTotal? day))
-                data.Days[TodayKey] = day = new DayTotal();
+            if (!_data.Days.TryGetValue(TodayKey, out DayTotal? day))
+                _data.Days[TodayKey] = day = new DayTotal();
             day.Sessions++;
             day.Minutes += _session.TotalSeconds / 60;
 
             _session.FocusDone++;
-            MoveTo(_session.FocusDone >= data.Settings.SessionsPerLongBreak ? Phase.LongBreak : Phase.ShortBreak);
+            MoveTo(_session.FocusDone >= _data.Settings.SessionsPerLongBreak ? Phase.LongBreak : Phase.ShortBreak);
         }
         else
         {
             MoveTo(Phase.Focus);
         }
 
-        if (Phase == Phase.Focus ? data.Settings.AutoStartFocus : data.Settings.AutoStartBreaks) Begin();
+        if (Phase == Phase.Focus ? _data.Settings.AutoStartFocus : _data.Settings.AutoStartBreaks) Begin();
         else AwaitingStart = true;
 
         Changed?.Invoke();
